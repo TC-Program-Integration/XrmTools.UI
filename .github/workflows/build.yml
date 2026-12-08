@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build checks
+        run: dotnet build tools/checks/UiKitChecks.csproj -c Release
+
+      - name: Run checks
+        shell: pwsh
+        run: |
+          & "tools/checks/bin/Release/net48/UiKitChecks.exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
