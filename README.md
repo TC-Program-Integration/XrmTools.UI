@@ -2,6 +2,8 @@
 
 Shared WinForms source kit for the XrmToolBox plugins (currently **Kit 1.4.1**). It is a shared project: plugins compile the `src\` files into their own assembly, so there is no DLL to version.
 
+**Documentation**: [XrmTools.UI documentation](https://tc-program-integration.github.io/docs/tools/plugins/xrmtools-ui/)
+
 - `src\` holds shared UI code. Every `.cs` file under `src\` is compiled automatically through a wildcard in `XrmTools.UI.projitems`, so new files need no project edits.
 - `tools\checks\` holds `UiKitChecks`, a console exe with plain asserts. Run it after any change.
 - C# language version is 7.3 to match the plugins. Do not use switch expressions, `using var`, nullable reference types or default interface methods.
