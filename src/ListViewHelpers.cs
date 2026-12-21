@@ -119,7 +119,7 @@ namespace XrmTools.UI
             return (text ?? string.Empty).TrimEnd(' ', '▲', '▼');
         }
 
-        private static int CompareValues(IComparable a, IComparable b)
+        internal static int CompareValues(IComparable a, IComparable b)
         {
             if (a == null || b == null)
             {
